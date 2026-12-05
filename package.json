@@ -1,0 +1,13 @@
+{
+  "name": "atombot-v2-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard Web moderne pour AtomBot v2",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
+  }
+}

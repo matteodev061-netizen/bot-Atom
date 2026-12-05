@@ -1,0 +1,163 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Statut — AtomBot</title>
+  <meta name="description" content="L'état de AtomBot en temps réel : disponibilité, latence et incidents des dernières 24 h." />
+  <meta name="theme-color" content="#5b6ef0" />
+  <link rel="canonical" href="/statut" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AtomBot" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Statut — AtomBot" />
+  <meta property="og:description" content="L&#x27;état de AtomBot en temps réel : disponibilité, latence et incidents des dernières 24 h." />
+  <meta property="og:url" content="/statut" />
+  <meta property="og:image" content="/assets/og-statut.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Statut en temps réel de AtomBot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Statut — AtomBot" />
+  <meta name="twitter:description" content="L&#x27;état de AtomBot en temps réel : disponibilité, latence et incidents des dernières 24 h." />
+  <meta name="twitter:image" content="/assets/og-statut.png" />
+  <script src="/js/theme.js"></script>
+  <link rel="icon" href="/assets/logo-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/cookies.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+  <link rel="stylesheet" href="/css/statut.css" />
+</head>
+<body id="top" data-i18n data-reload>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="brand"><img src="/assets/logo-192.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/fonctionnalites">Fonctionnalités</a>
+        <a href="/commandes">Commandes</a>
+        <a href="/statut" aria-current="page" style="color:var(--text)">Statut</a>
+        <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="st-hero">
+      <div class="container">
+        <span class="eyebrow">// statut</span>
+        <h1>État de AtomBot.</h1>
+        <div class="st-banner" id="st-banner" role="status" aria-live="polite">
+          <i class="st-dot"></i>
+          <div><b id="st-titre">Vérification en cours…</b><span id="st-texte">Première mesure en attente.</span></div>
+          <div class="st-maj"><span id="st-maj"></span><button type="button" class="st-refresh" id="st-refresh">Actualiser</button></div>
+        </div>
+        <div class="st-tiles">
+          <div class="st-tile"><b class="st-skel" id="t-serv">0000</b><span>serveurs</span></div>
+          <div class="st-tile"><b class="st-skel" id="t-users">0000</b><span>utilisateurs</span></div>
+          <div class="st-tile"><b class="st-skel" id="t-lat">000</b><span>latence moyenne</span></div>
+          <div class="st-tile"><b class="st-skel" id="t-dispo">000</b><span>disponibilité sur 24 h</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-block">
+      <div class="container">
+        <h2>Services</h2>
+        <div class="st-svc" id="services"></div>
+        <div class="st-legend" aria-hidden="true">
+          <span><i class="ok"></i>Opérationnel</span><span><i class="warn"></i>Perturbé</span><span><i class="down"></i>Panne</span><span><i></i>Pas de mesure</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-block">
+      <div class="container">
+        <h2>Latence du bot</h2>
+        <div class="st-lat">
+          <div class="st-lat-head">
+            <div><span>Min</span><b id="lat-min">—</b></div>
+            <div><span>Moyenne</span><b id="lat-moy">—</b></div>
+            <div><span>Max</span><b id="lat-max">—</b></div>
+            <p>Temps de réponse de l'API du bot sur les 60 dernières mesures.</p>
+          </div>
+          <svg id="lat-svg" viewBox="0 0 600 90" preserveAspectRatio="none" role="img" aria-label="Courbe de latence"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="st-block">
+      <div class="container">
+        <h2>Incidents récents</h2>
+        <ul class="st-inc" id="incidents"></ul>
+        <p class="st-note" id="st-note"></p>
+      </div>
+    </section>
+    <section class="st-block">
+      <div class="container st-help">
+        <div>
+          <h2>Un problème qui n'apparaît pas ici ?</h2>
+          <p>Rejoins le serveur de support et ouvre un ticket : on te répond là-bas.</p>
+        </div>
+        <a href="/support" class="btn btn-primary" target="_blank" rel="noopener">Serveur de support</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand"><img src="/assets/logo-192.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+          <p>Le bot Discord tout-en-un, 100 % en français. Modération, tickets, niveaux, jeux et logs, 100 % gratuit pour l’essentiel.</p>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <ul>
+            <li><a href="/fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/commandes">Commandes</a></li>
+            <li><a href="/changelog">Nouveautés</a></li>
+            <li><a href="/#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="/conditions">Conditions d'utilisation</a></li>
+            <li><a href="/confidentialite">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="/support" target="_blank" rel="noopener">Serveur de support</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/statut">Statut</a></li>
+            <li><a href="/soutenir">Nous soutenir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AtomBot. Non affilié à Discord Inc.</span>
+        <nav class="footer-links" aria-label="Liens du bas de page"><a href="/changelog">Nouveautés</a><a href="/conditions">CGU</a><a href="/confidentialite">Confidentialité</a></nav>
+        <a href="#top" class="footer-up">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/banner.js" defer></script>
+  <script src="/js/cookies.js" defer></script>
+  <script src="/js/statut.js" defer></script>
+</body>
+</html>
+

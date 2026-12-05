@@ -1,0 +1,94 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — AtomBot v2</title>
+  <meta name="description" content="Configure AtomBot v2 sur ton serveur, catégorie par catégorie." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top" class="dsx">
+  <div class="dsx-app" id="ds-app">
+    <!-- Sidebar AtomBot -->
+    <aside class="dsx-side" id="ds-side" aria-label="Catégories du dashboard">
+      <a href="#overview" class="dsx-logo">
+        <img src="logo.png" alt="AtomBot" class="dsx-logo-img" />
+        <span>AtomBot</span>
+      </a>
+
+      <!-- Sélecteur de serveur -->
+      <a class="dsx-srv" href="#serverstats" title="Changer de serveur">
+        <span class="dsx-ico" id="ds-ico">S</span>
+        <span class="dsx-srv-t">
+          <b id="ds-nom">Serveur de まtろx</b>
+          <small>Changer de serveur</small>
+        </span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M16 15l-4 4-4-4"/></svg>
+      </a>
+
+      <!-- Recherche de modules -->
+      <div class="dsx-rech">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="ds-rech" placeholder="Rechercher un module…" aria-label="Rechercher un module" autocomplete="off" maxlength="40" />
+        <kbd>/</kbd>
+      </div>
+
+      <!-- Action spéciale: Profil du bot -->
+      <div class="dsx-featured">
+        <a href="#profilbot" class="dsx-link dsx-profil-btn" data-id="profilbot">
+          <i class="fas fa-address-card" aria-hidden="true"></i>
+          <span>Profil du bot</span>
+          <span class="dsx-help" title="Aide">?</span>
+        </a>
+      </div>
+
+      <!-- Navigation Catégories (dynamique / fidèle à 100%) -->
+      <nav class="dsx-cats" id="ds-cats" aria-label="Catégories"></nav>
+      <p class="dsx-aucun" id="ds-aucun" hidden>Aucun module trouvé.</p>
+
+      <div class="dsx-pied">
+        <a href="index.html" class="dsx-back-link">Retour au site</a>
+      </div>
+    </aside>
+
+    <div class="dsx-voile" id="ds-voile" hidden></div>
+
+    <!-- Contenu Principal -->
+    <div class="dsx-corps">
+      <!-- Topbar Header -->
+      <header class="dsx-haut">
+        <button type="button" class="dsx-burger" id="ds-burger" aria-label="Menu" aria-controls="ds-side" aria-expanded="false">
+          <span></span>
+        </button>
+        <p class="dsx-fil" id="ds-fil">
+          <span class="dsx-fil-cat">Tableau de bord</span>
+          <i class="fas fa-chevron-right" aria-hidden="true"></i>
+          <span class="dsx-fil-mod" id="ds-fil-mod">Statistiques du serveur</span>
+        </p>
+        <span class="dsx-bot" id="ds-bot" data-etat="en_ligne">
+          <i></i><span id="ds-bot-t">Bot en ligne</span>
+        </span>
+        <div class="dsx-moi">
+          <span class="dsx-moi-avatar">👤</span>
+          <span id="ds-moi-nom">Admin</span>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Container -->
+      <main class="dsx-main" id="ds-main" aria-live="polite">
+        <!-- Rendu dynamique via app.js -->
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

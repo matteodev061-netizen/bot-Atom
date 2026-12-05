@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AtomBot — Le bot Discord tout-en-un</title>
+  <meta name="description" content="AtomBot : le bot Discord tout-en-un, 100 % en français." />
+  <meta name="theme-color" content="#5b6ef0" />
+  <link rel="canonical" href="/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AtomBot" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="AtomBot — Le bot Discord tout-en-un" />
+  <meta property="og:description" content="AtomBot : le bot Discord tout-en-un, 100 % en français." />
+  <meta property="og:url" content="/" />
+  <meta property="og:image" content="/assets/og.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="AtomBot, le bot Discord tout-en-un, 100 % en français" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AtomBot — Le bot Discord tout-en-un" />
+  <meta name="twitter:description" content="AtomBot : le bot Discord tout-en-un, 100 % en français." />
+  <meta name="twitter:image" content="/assets/og.png" />
+  <script src="/js/theme.js"></script>
+  <link rel="icon" href="/assets/logo-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/cookies.css" />
+  <link rel="stylesheet" href="/css/home.css" />
+</head>
+<body id="top" class="bg-deco" data-i18n data-reload>
+  <!-- Les liens pointent vers l'ancien site (3000) tant que ces pages n'existent pas dans v2. -->
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="brand"><img src="/assets/logo-192.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="/" aria-current="page" style="color:var(--text)">Accueil</a>
+        <a href="/fonctionnalites">Fonctionnalités</a>
+        <a href="/commandes">Commandes</a>
+        <a href="/statut">Statut</a>
+        <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <a href="/statut" class="live-pill" id="live-pill"><i></i><span id="live-txt">Voir le statut du bot</span><em>→</em></a>
+          <span class="eyebrow">// bot discord tout-en-un</span>
+          <h1>Un seul bot pour <span>tout gérer</span> sur ton serveur.</h1>
+          <p class="hero-lead">Modération, tickets, niveaux, jeux, giveaways et logs. Configuré depuis un dashboard, 100 % en français, 100 % gratuit pour l’essentiel.</p>
+          <div class="hero-actions">
+            <a href="/dashboard" class="btn btn-primary">Accéder au Dashboard</a>
+            <a href="/fonctionnalites" class="btn">Découvrir</a>
+          </div>
+          <ul class="hero-checks"><li>100 commandes</li><li>100 % en français</li><li>Aucun abonnement</li></ul>
+        </div>
+
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3L8 21M16 3l-2 18"/></symbol>
+            <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+            <symbol id="i-spk" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 010 7"/></symbol>
+            <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+            <symbol id="i-head" viewBox="0 0 24 24"><path d="M4 16v-4a8 8 0 0116 0v4"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></symbol>
+            <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3.2 2.6"/></symbol>
+            <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol>
+            <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 21h4"/></symbol>
+            <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/></symbol>
+            <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0112 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14a5 5 0 015 6"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+            <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11"/><path d="M12 9v11M4 13h16M12 9S9 4 7.5 5.5 12 9 12 9zm0 0s3-5 4.5-3.5S12 9 12 9z"/></symbol>
+            <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2.5 4 2.5 4-2.5 4-2.5M9 9.5h.01M15 9.5h.01"/></symbol>
+          </defs>
+        </svg>
+
+        <div class="hero-demo"><div class="dc" aria-hidden="true">
+          <div class="dc-rail">
+            <div class="dc-srv home"><svg class="ic"><use href="#i-spk"/></svg></div>
+            <div class="dc-sep"></div>
+            <div class="dc-srv on"><span class="dc-pill"></span><img src="/assets/logo-192.png" alt="" /></div>
+            <div class="dc-srv">G</div>
+            <div class="dc-srv">P</div>
+          </div>
+
+          <div class="dc-side">
+            <div class="dc-side-title"><span>Communauté</span><svg class="ic"><use href="#i-chev"/></svg></div>
+            <div class="dc-chans">
+              <div class="dc-cat"><svg class="ic"><use href="#i-chev"/></svg>Accueil</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-hash"/></svg>règles</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-hash"/></svg>annonces</div>
+              <div class="dc-cat"><svg class="ic"><use href="#i-chev"/></svg>Discussion</div>
+              <div class="dc-chan on"><svg class="ic"><use href="#i-hash"/></svg>général</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-hash"/></svg>commandes</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-hash"/></svg>casino</div>
+              <div class="dc-cat"><svg class="ic"><use href="#i-chev"/></svg>Vocal</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-spk"/></svg>Salon 1</div>
+              <div class="dc-chan"><svg class="ic"><use href="#i-spk"/></svg>Musique</div>
+            </div>
+            <div class="dc-user">
+              <div class="dm-av sm" style="background:#5865f2">M<span class="st"></span></div>
+              <div class="dc-user-t"><b>Mathis</b><span>En ligne</span></div>
+              <div class="dc-user-i"><svg class="ic"><use href="#i-mic"/></svg><svg class="ic"><use href="#i-head"/></svg><svg class="ic"><use href="#i-gear"/></svg></div>
+            </div>
+          </div>
+
+          <div class="dc-main">
+            <div class="dc-bar">
+              <svg class="ic"><use href="#i-hash"/></svg><b>général</b><span class="dc-div"></span><span class="dc-topic">Discussion générale du serveur</span>
+              <div class="dc-bar-i"><svg class="ic"><use href="#i-bell"/></svg><svg class="ic"><use href="#i-pin"/></svg><svg class="ic"><use href="#i-users"/></svg><span class="dc-search">Rechercher<svg class="ic"><use href="#i-search"/></svg></span></div>
+            </div>
+            <div class="dc-feed" id="dc-feed">
+              <div class="dc-date"><span>3 octobre 2026</span></div>
+            </div>
+            <div class="dc-typing" id="dc-typing"><span class="dots"><i></i><i></i><i></i></span> <b>AtomBot</b> est en train d’écrire…</div>
+            <div class="dc-inputwrap">
+              <div class="dc-ac" id="dc-ac">
+                <div class="dc-ac-h">Commandes correspondantes</div>
+                <div class="dc-ac-row"><img src="/assets/logo-192.png" alt="" /><b id="dc-ac-cmd">/level</b><span id="dc-ac-desc"></span><em>AtomBot</em></div>
+              </div>
+              <div class="dc-input">
+                <svg class="ic plus"><use href="#i-plus"/></svg>
+                <span id="dc-input" class="dc-input-txt">Envoyer un message dans #général</span><span class="dc-caret" id="dc-caret"></span>
+                <div class="dc-input-i"><svg class="ic"><use href="#i-gift"/></svg><svg class="ic"><use href="#i-smile"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dc-members">
+            <div class="dc-mcat">Administrateurs — 1</div>
+            <div class="dc-mem"><div class="dm-av sm" style="background:#5865f2">M<span class="st"></span></div><span style="color:#e67e22">Mathis</span></div>
+            <div class="dc-mcat">Bots — 1</div>
+            <div class="dc-mem"><div class="dm-av sm bot"><img src="/assets/logo-192.png" alt=""><span class="st"></span></div><span>AtomBot</span><span class="dm-tag">APP</span></div>
+            <div class="dc-mcat">Membres — 2</div>
+            <div class="dc-mem"><div class="dm-av sm" style="background:#eb459e">L<span class="st"></span></div><span>Léa</span></div>
+            <div class="dc-mem"><div class="dm-av sm" style="background:#3ba55d">N<span class="st"></span></div><span>Noé</span></div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <div class="band" aria-hidden="true">
+      <div class="band-track">
+        <span><b>100</b> commandes slash</span><span><b>15</b> types de logs</span><span><b>3</b> panneaux de tickets indépendants</span><span><b>5</b> jeux de casino</span><span><b>100 %</b> en français</span><span><b>0 €</b> aucun abonnement</span><span><b>Anti-Nuke</b> inclus</span><span><b>Transcripts</b> de tickets</span><span><b>Logs</b> vers un autre serveur</span>
+        <span><b>100</b> commandes slash</span><span><b>15</b> types de logs</span><span><b>3</b> panneaux de tickets indépendants</span><span><b>5</b> jeux de casino</span><span><b>100 %</b> en français</span><span><b>0 €</b> aucun abonnement</span><span><b>Anti-Nuke</b> inclus</span><span><b>Transcripts</b> de tickets</span><span><b>Logs</b> vers un autre serveur</span>
+      </div>
+    </div>
+
+    <section class="section" id="fonctionnalites">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// fonctionnalités</span>
+          <h2>Tout ce qu'il faut, rien de superflu.</h2>
+          <p>Chaque module s'active et se règle indépendamment, depuis le dashboard.</p>
+        </div>
+        <div class="features">
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div>
+            <h3>Modération</h3><p>AutoMod, Anti-Nuke, avertissements et sanctions pour garder le serveur propre.</p><ul class="feature-pts"><li>AutoMod et anti-hoisting</li><li>Anti-Nuke contre les raids</li><li>Avertissements et sanctions</li></ul>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4z"/></svg></div>
+            <h3>Tickets</h3><p>Panneaux indépendants, transcripts et réponses suivies en direct.</p><ul class="feature-pts"><li>Jusqu’à 3 panneaux</li><li>Transcripts automatiques</li><li>Réponses suivies en direct</li></ul>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <h3>Niveaux</h3><p>XP, paliers, récompenses de rôles et classements.</p><ul class="feature-pts"><li>XP avec délai anti-spam</li><li>Rôles à chaque palier</li><li>Classements du serveur</li></ul>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/></svg></div>
+            <h3>Casino</h3><p>Mines, Blackjack, Roulette et Pile ou face pour animer la communauté.</p><ul class="feature-pts"><li>Mines, Blackjack, Roulette</li><li>Pile ou face et classements</li><li>Pièces virtuelles seulement</li></ul>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M4 9h16v4H4zM12 9v11M6 13v7h12v-7M12 9S9 3 7 5s5 4 5 4zm0 0s3-6 5-4-5 4-5 4z"/></svg></div>
+            <h3>Giveaways</h3><p>Concours équitables, avec conditions et tirage automatique.</p><ul class="feature-pts"><li>Conditions de participation</li><li>Tirage automatique</li><li>Relance du tirage possible</li></ul>
+          </article>
+          <article class="feature" data-reveal>
+            <div class="feature-ico"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg></div>
+            <h3>Logs</h3><p>15 types d'évènements journalisés, dans un salon ou vers un autre serveur.</p><ul class="feature-pts"><li>15 types d’évènements</li><li>Dans un salon dédié</li><li>Ou vers un autre serveur</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demarrage">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// démarrage</span>
+          <h2>Prêt en trois étapes.</h2>
+          <p>Pas de configuration compliquée : tu choisis ce que tu veux, le reste suit.</p>
+        </div>
+        <ol class="steps" data-reveal>
+          <li class="step"><span class="step-n">01</span><h3>Ajoute le bot</h3><p>Ton bot est prêt et connecté directement à ton serveur Discord.</p></li>
+          <li class="step"><span class="step-n">02</span><h3>Configure</h3><p>Active les modules dont tu as besoin depuis le dashboard, ou avec les commandes slash.</p></li>
+          <li class="step"><span class="step-n">03</span><h3>Profite</h3><p>AtomBot s'occupe de la modération, des tickets, des niveaux et des jeux.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="dashboard">
+      <div class="container cmd-grid dash-grid">
+        <div class="dash" data-reveal>
+          <div class="dash-bar"><i></i><i></i><i></i><span>atombot / dashboard</span><em class="dash-live"><u></u>en direct</em></div>
+          <div class="dash-body">
+            <div class="dash-nav" role="tablist">
+              <button class="on" data-tab="vue" role="tab">Vue d'ensemble</button>
+              <button data-tab="mod" role="tab">Modération</button>
+              <button data-tab="tix" role="tab">Tickets</button>
+              <button data-tab="niv" role="tab">Niveaux</button>
+              <button data-tab="log" role="tab">Logs</button>
+            </div>
+            <div class="dash-main">
+              <div class="dash-pane on" data-pane="vue">
+                <div class="dash-tiles">
+                  <div><b>1 248</b><span>membres</span></div>
+                  <div><b>6<small>/9</small></b><span>modules actifs</span></div>
+                  <div><b>3</b><span>tickets ouverts</span></div>
+                </div>
+                <div class="dash-h">Activité récente</div>
+                <div class="dash-log" data-flux="vue"></div>
+              </div>
+              <div class="dash-pane" data-pane="mod">
+                <div class="dash-row"><div><b>AutoMod</b><span>Filtre les liens, les insultes et le spam</span></div><button class="tg on" aria-label="AutoMod"></button></div>
+                <div class="dash-row"><div><b>Anti-Nuke</b><span>Bloque les suppressions en masse</span></div><button class="tg on" aria-label="Anti-Nuke"></button></div>
+                <div class="dash-row"><div><b>Avertissements automatiques</b><span>Sanction après 3 avertissements</span></div><button class="tg" aria-label="Avertissements"></button></div>
+                <div class="dash-row"><div><b>Anti-hoisting</b><span>Empêche les pseudos qui montent en tête de liste</span></div><button class="tg on" aria-label="Anti-hoisting"></button></div>
+              </div>
+              <div class="dash-pane" data-pane="tix">
+                <div class="dash-row"><div><b>#42 · Question sur le grade VIP</b><span>Panneau « Support » · Léa</span></div><span class="badge ok">Ouvert</span></div>
+                <div class="dash-row"><div><b>#41 · Signalement d'un membre</b><span>Panneau « Modération » · Noé</span></div><span class="badge ok">Ouvert</span></div>
+                <div class="dash-row"><div><b>#40 · Partenariat</b><span>Panneau « Partenaires » · Mathis</span></div><span class="badge">Transcript</span></div>
+                <div class="dash-row"><div><b>#39 · Problème de rôle</b><span>Panneau « Support » · Léa</span></div><span class="badge">Transcript</span></div>
+              </div>
+              <div class="dash-pane" data-pane="niv">
+                <div class="dash-row"><div><b>Système de niveaux</b><span>XP à chaque message, avec un délai anti-spam</span></div><button class="tg on" aria-label="Niveaux"></button></div>
+                <div class="dash-row"><div><b>XP par message</b><span>Valeur tirée dans cette plage</span></div><code class="dash-val">15 – 25</code></div>
+                <div class="dash-row"><div><b>Récompenses de rôles</b><span>Un rôle offert à chaque palier</span></div><code class="dash-val">3 paliers</code></div>
+                <div class="dash-row"><div><b>Annonce de montée de niveau</b><span>Message dans le salon de ton choix</span></div><button class="tg on" aria-label="Annonce"></button></div>
+              </div>
+              <div class="dash-pane" data-pane="log">
+                <div class="dash-h">15 types d'évènements · salon ou autre serveur</div>
+                <div class="dash-log" data-flux="log"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-head">
+          <span class="eyebrow">// dashboard</span>
+          <h2>Tout se règle depuis ton navigateur.</h2>
+          <p>Active ou coupe un module d'un clic, ajuste chaque réglage et suis les évènements du serveur en direct.</p>
+          <a href="/dashboard" class="btn">Ouvrir le dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="commandes">
+      <div class="container cmd-grid">
+        <div class="section-head">
+          <span class="eyebrow">// commandes</span>
+          <h2>Simple à utiliser.</h2>
+          <p>Tout passe par des commandes slash avec autocomplétion. Tape <code>/</code> et laisse-toi guider.</p>
+          <a href="/commandes" class="btn">Voir les 100 commandes</a>
+        </div>
+        <ul class="cmd-list" data-reveal>
+          <li><code>/level</code><span>Affiche ton niveau et ton XP.</span></li>
+          <li><code>/daily</code><span>Récupère ta récompense quotidienne.</span></li>
+          <li><code>/jeux</code><span>Le catalogue des jeux et leurs classements.</span></li>
+          <li><code>/aide</code><span>La liste des commandes, par catégorie.</span></li>
+          <li><code>/support</code><span>Rejoindre le serveur de support.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="stats" data-reveal>
+          <div class="stat"><div class="stat-num"><i id="stat-cmd" data-count="100">100</i><span id="stat-cmd-plus"></span></div><p>commandes slash</p></div>
+          <div class="stat"><div class="stat-num"><i data-count="100">100</i><span>%</span></div><p>en français</p></div>
+          <div class="stat"><div class="stat-num"><i data-count="0">0</i><span> €</span></div><p>aucun abonnement, 100 % gratuit pour l’essentiel</p></div>
+        </div>
+        <div class="live-stats" id="live-stats" hidden data-reveal>
+          <div><b id="ls-serv">0</b><span>serveurs nous font confiance</span></div>
+          <div><b id="ls-users">0</b><span>utilisateurs au total</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="comparatif">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// comparatif</span>
+          <h2>Pourquoi AtomBot ?</h2>
+          <p>Un bot complet et gratuit, là où beaucoup d'autres limitent ou font payer l'essentiel.</p>
+        </div>
+        <div class="cmp-wrap" data-reveal>
+          <table class="cmp">
+            <caption class="sr-only">Comparaison de AtomBot avec les autres types de bots Discord</caption>
+            <thead>
+              <tr><th scope="col"><span class="sr-only">Critère</span></th><th scope="col" class="cmp-us">AtomBot</th><th scope="col">Bots gratuits classiques</th><th scope="col">Bots à abonnement</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Prix</th><td class="cmp-us"><span class="cmp-yes">0 €, sauf le profil du bot (1 €)</span></td><td><span class="cmp-mid">Gratuit, souvent limité</span></td><td><span class="cmp-no">Abonnement pour tout débloquer</span></td></tr>
+              <tr><th scope="row">Fonctions réservées aux payants</th><td class="cmp-us"><span class="cmp-mid">Une seule : le profil du bot (1 €)</span></td><td><span class="cmp-mid">Rarement</span></td><td><span class="cmp-no">Les meilleures</span></td></tr>
+              <tr><th scope="row">Tout-en-un<br /><small>modération, tickets, niveaux, jeux, logs</small></th><td class="cmp-us"><span class="cmp-yes">Tout dans un seul bot</span></td><td><span class="cmp-mid">Un bot par usage</span></td><td><span class="cmp-yes">Oui</span></td></tr>
+              <tr><th scope="row">Dashboard web</th><td class="cmp-us"><span class="cmp-yes">Tous les réglages</span></td><td><span class="cmp-mid">Selon le bot</span></td><td><span class="cmp-yes">Oui</span></td></tr>
+              <tr><th scope="row">100 % en français<br /><small>commandes, dashboard, support</small></th><td class="cmp-us"><span class="cmp-yes">Oui, nativement</span></td><td><span class="cmp-mid">Souvent partiel</span></td><td><span class="cmp-mid">Souvent partiel</span></td></tr>
+              <tr><th scope="row">Contenu des messages</th><td class="cmp-us"><span class="cmp-yes">Jamais conservé</span></td><td><span class="cmp-mid">Variable</span></td><td><span class="cmp-mid">Variable</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cmp-note">Comparaison de tendances générales entre types de bots, pas d'un bot en particulier. Les pratiques varient d'un bot à l'autre.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">// questions</span>
+          <h2>Les questions fréquentes.</h2>
+        </div>
+        <div class="faq" data-reveal>
+          <details><summary>AtomBot est-il vraiment gratuit ?</summary><p>Oui, à une exception près : tout AtomBot est gratuit, sans abonnement. Seule la personnalisation du profil du bot sur ton serveur (photo, bannière, nom, couleur) demande un achat unique de 1 €.</p></details>
+          <details><summary>Faut-il être administrateur pour l'ajouter ?</summary><p>Il faut avoir la permission « Gérer le serveur » pour inviter un bot sur un serveur Discord.</p></details>
+          <details><summary>Le bot est-il en français ?</summary><p>Oui, les commandes, les messages et le dashboard sont entièrement en français.</p></details>
+          <details><summary>Que faire en cas de problème ?</summary><p>Rejoins le serveur de support et ouvre un ticket : on te répond là-bas.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container">
+        <h2>Prêt à simplifier ton serveur ?</h2>
+        <p>Gère AtomBot en quelques clics depuis ton tableau de bord en temps réel.</p>
+        <a href="/dashboard" class="btn btn-primary">Ouvrir le Dashboard</a>
+        <ul class="hero-checks cta-checks"><li>Gratuit</li><li>Sans carte bancaire</li><li>Prêt instantanément</li></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand"><img src="/assets/logo-192.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+          <p>Le bot Discord tout-en-un, 100 % en français. Modération, tickets, niveaux, jeux et logs, 100 % gratuit pour l’essentiel.</p>
+          
+        </div>
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <ul>
+            <li><a href="/fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/commandes">Commandes</a></li>
+            <li><a href="/changelog">Nouveautés</a></li>
+            <li><a href="/#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="/conditions">Conditions d'utilisation</a></li>
+            <li><a href="/confidentialite">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="/support" target="_blank" rel="noopener">Serveur de support</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/statut">Statut</a></li>
+            <li><a href="/soutenir">Nous soutenir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AtomBot. Non affilié à Discord Inc.</span>
+        <nav class="footer-links" aria-label="Liens du bas de page"><a href="/changelog">Nouveautés</a><a href="/conditions">CGU</a><a href="/confidentialite">Confidentialité</a></nav>
+        <a href="#top" class="footer-up">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/banner.js" defer></script>
+  <script src="/js/cookies.js" defer></script>
+</body>
+</html>
+

@@ -1,0 +1,117 @@
+/* Page Statut. */
+
+.st-hero { padding-block: var(--s-8) var(--s-6); }
+.st-hero h1 { max-width: 18ch; }
+.st-hero .eyebrow { margin-bottom: var(--s-4); }
+
+/* Bandeau d'état général */
+.st-banner {
+  display: flex; align-items: center; gap: var(--s-4);
+  margin-top: var(--s-6); padding: var(--s-5) var(--s-6);
+  border: 1px solid var(--border-strong); border-left: 4px solid var(--text-2);
+  background: var(--surface);
+}
+.st-banner b { display: block; font-size: 1.25rem; letter-spacing: -0.01em; }
+.st-banner span { color: var(--text-2); font-size: 0.9375rem; }
+.st-dot { flex: none; width: 14px; height: 14px; background: var(--text-2); border-radius: 50% !important; }
+.st-banner.ok { border-left-color: var(--ok); }
+.st-banner.ok .st-dot { background: var(--ok); animation: pouls 2s ease-in-out infinite; }
+.st-banner.down { border-left-color: var(--danger); }
+.st-banner.down .st-dot { background: var(--danger); }
+.st-banner.warn { border-left-color: var(--warn); }
+.st-banner.warn .st-dot { background: var(--warn); }
+.st-maj { margin-left: auto; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-2); text-align: right; white-space: nowrap; }
+
+/* Chiffres */
+.st-tiles { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); margin-top: var(--s-5); }
+.st-tile { padding: var(--s-5) var(--s-5); }
+.st-tile + .st-tile { border-left: 1px solid var(--border); }
+.st-tile b { display: block; font-size: clamp(1.5rem, 3vw, 2.25rem); letter-spacing: -0.03em; line-height: 1.1; }
+.st-tile b small { font-size: 0.9375rem; font-weight: 500; color: var(--text-2); margin-left: 2px; }
+.st-tile span { display: block; margin-top: var(--s-2); font-size: 0.8125rem; color: var(--text-2); }
+
+/* Services */
+.st-block { padding-block: var(--s-7); border-top: 1px solid var(--border); }
+.st-block h2 { font-size: 1.25rem; margin-bottom: var(--s-5); }
+.st-svc { border: 1px solid var(--border); }
+.st-row { padding: var(--s-5) var(--s-6); }
+.st-row + .st-row { border-top: 1px solid var(--border); }
+.st-row-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); }
+.st-name { display: flex; align-items: center; gap: var(--s-3); font-weight: 600; }
+.st-name i { width: 10px; height: 10px; background: var(--text-2); border-radius: 50% !important; }
+.st-name i.ok { background: var(--ok); } .st-name i.down { background: var(--danger); }
+.st-row-top em { font-style: normal; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-2); }
+.st-row-top em.ok { color: var(--ok); } .st-row-top em.down { color: var(--danger); }
+.st-desc { margin-top: var(--s-1); font-size: 0.875rem; }
+
+/* Barres 24 h */
+.st-bars { display: grid; grid-template-columns: repeat(48, 1fr); gap: 3px; margin-top: var(--s-4); height: 34px; }
+.st-bar { background: var(--border-strong); transition: opacity 0.15s; }
+.st-bar.ok { background: var(--ok); } .st-bar.warn { background: var(--warn); } .st-bar.down { background: var(--danger); }
+.st-bar:hover { opacity: 0.6; }
+.st-axis { display: flex; justify-content: space-between; margin-top: var(--s-2); font-family: var(--font-mono); font-size: 0.6875rem; color: var(--text-2); }
+
+/* Incidents */
+.st-inc { border: 1px solid var(--border); }
+.st-inc li { display: flex; justify-content: space-between; gap: var(--s-4); padding: var(--s-4) var(--s-6); font-size: 0.9375rem; }
+.st-inc li + li { border-top: 1px solid var(--border); }
+.st-inc li span:last-child { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-2); text-align: right; }
+.st-inc li b { font-weight: 600; }
+.st-inc .st-none { display: block; padding: var(--s-6); color: var(--text-2); }
+.st-note { margin-top: var(--s-4); font-size: 0.8125rem; }
+
+/* Chargement */
+.st-skel { color: transparent !important; background: var(--surface-2); animation: pouls 1.4s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .st-tiles { grid-template-columns: 1fr 1fr; }
+  .st-tile:nth-child(3) { border-left: 0; }
+  .st-tile:nth-child(n+3) { border-top: 1px solid var(--border); }
+  .st-banner { flex-wrap: wrap; padding: var(--s-4); }
+  .st-maj { margin-left: 0; width: 100%; text-align: left; }
+  .st-row { padding: var(--s-4); }
+  .st-inc li { flex-direction: column; gap: var(--s-1); padding: var(--s-4); }
+  .st-inc li span:last-child { text-align: left; }
+  .st-bars { gap: 2px; }
+}
+
+/* --- Améliorations --- */
+.st-hero {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%23202020' stroke-width='1'/%3E%3C/svg%3E");
+}
+.st-maj { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+.st-refresh { padding: 4px var(--s-3); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text); border-radius: 6px !important; transition: background-color 0.15s; }
+.st-refresh:hover { background: var(--surface-2); }
+.st-right { display: flex; align-items: center; gap: var(--s-4); }
+.st-pct { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--text-2); }
+.st-legend { display: flex; flex-wrap: wrap; gap: var(--s-5); margin-top: var(--s-4); font-size: 0.8125rem; color: var(--text-2); }
+.st-legend span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.st-legend i { width: 10px; height: 10px; background: var(--border-strong); }
+.st-legend i.ok { background: var(--ok); } .st-legend i.warn { background: var(--warn); } .st-legend i.down { background: var(--danger); }
+
+.st-lat { border: 1px solid var(--border); background: var(--surface); }
+.st-lat-head { display: flex; align-items: flex-end; gap: var(--s-7); padding: var(--s-5) var(--s-6); border-bottom: 1px solid var(--border); }
+.st-lat-head span { display: block; font-family: var(--font-mono); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); }
+.st-lat-head b { font-size: 1.375rem; letter-spacing: -0.02em; }
+.st-lat-head p { margin-left: auto; max-width: 30ch; font-size: 0.8125rem; text-align: right; }
+.st-lat svg { display: block; width: 100%; height: 130px; padding: var(--s-4) var(--s-6); }
+
+.st-help { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; }
+.st-help h2 { margin-bottom: var(--s-2); }
+.st-help .btn { height: 48px; padding-inline: var(--s-6); }
+
+@media (max-width: 760px) {
+  .st-maj { align-items: flex-start; }
+  .st-row-top { flex-wrap: wrap; }
+  .st-lat-head { flex-wrap: wrap; gap: var(--s-5); padding: var(--s-4); }
+  .st-lat-head p { margin-left: 0; text-align: left; max-width: none; width: 100%; }
+  .st-lat svg { padding: var(--s-3) var(--s-4); }
+}
+
+/* Tactile (13/10/2026) : bouton Actualiser à 40 px ; durées lisibles. */
+@media (pointer: coarse) {
+  .st-refresh { min-height: 40px; padding-inline: var(--s-4); }
+}
+
+/* Tactile (13/10/2026, suite) : axe du temps lisible (12 px). */
+@media (pointer: coarse) { .st-axis { font-size: 0.75rem; } }

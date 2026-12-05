@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Commandes — AtomBot</title>
+  <meta name="description" content="Toutes les commandes de AtomBot : description, paramètres, permissions et exemples." />
+  <meta name="theme-color" content="#5b6ef0" />
+  <link rel="canonical" href="/commandes" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AtomBot" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Commandes — AtomBot" />
+  <meta property="og:description" content="Toutes les commandes de AtomBot : description, paramètres, permissions et exemples." />
+  <meta property="og:url" content="/commandes" />
+  <meta property="og:image" content="/assets/og-commandes.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Toutes les commandes de AtomBot" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Commandes — AtomBot" />
+  <meta name="twitter:description" content="Toutes les commandes de AtomBot : description, paramètres, permissions et exemples." />
+  <meta name="twitter:image" content="/assets/og-commandes.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+  <link rel="stylesheet" href="home.css" /><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+<body id="top" class="bg-deco" data-i18n data-reload>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand"><img src="logo.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span></button>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="/">Accueil</a>
+        <a href="/fonctionnalites">Fonctionnalités</a>
+        <a href="/commandes" aria-current="page" style="color:var(--text)">Commandes</a>
+        <a href="/statut">Statut</a>
+        <a href="/dashboard" class="btn btn-primary">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cm-hero">
+      <div class="container">
+        <span class="eyebrow">// commandes</span>
+        <h1>Toutes les commandes.</h1>
+        <p class="cm-lead"><b id="cm-total">100</b> commandes slash, toutes en français. Cherche par nom, par mot ou par paramètre.</p>
+        <div class="cm-search">
+          <input id="cm-search" type="search" placeholder="Rechercher une commande…" autocomplete="off" spellcheck="false" aria-label="Rechercher une commande" />
+          <kbd>/</kbd>
+          <button type="button" class="cm-clear" id="cm-clear" hidden>Effacer</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="container cm-layout">
+      <aside class="cm-rail">
+        <h4>Catégories</h4>
+        <div class="cm-cats" id="cm-cats"></div>
+        <h4 class="cm-h-acces">Accès</h4>
+        <div class="cm-acces" id="cm-acces"></div>
+      </aside>
+      <div>
+        <div class="cm-bar">
+          <span id="cm-count"></span>
+          <div class="cm-vues" role="group" aria-label="Affichage"><button type="button" class="cm-vue on" data-vue="cartes">Cartes</button><button type="button" class="cm-vue" data-vue="liste">Liste</button></div>
+        </div>
+        <div class="cm-stale" id="cm-stale" hidden>Le bot ne répond pas : voici la dernière liste connue, elle peut ne pas être à jour.</div>
+        <div id="cm-list" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="/" class="brand"><img src="logo.png" alt="" width="28" height="28" /><span>AtomBot</span></a>
+          <p>Le bot Discord tout-en-un, 100 % en français. Modération, tickets, niveaux, jeux et logs, 100 % gratuit pour l’essentiel.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Produit</h4>
+          <ul>
+            <li><a href="/fonctionnalites">Fonctionnalités</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/commandes">Commandes</a></li>
+            <li><a href="/changelog">Nouveautés</a></li>
+            <li><a href="/#faq">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Légal</h4>
+          <ul>
+            <li><a href="/conditions">Conditions d'utilisation</a></li>
+            <li><a href="/confidentialite">Confidentialité</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aide</h4>
+          <ul>
+            <li><a href="/support" target="_blank" rel="noopener">Serveur de support</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/statut">Statut</a></li>
+            <li><a href="/soutenir">Nous soutenir</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AtomBot. Non affilié à Discord Inc.</span>
+        <nav class="footer-links" aria-label="Liens du bas de page"><a href="/changelog">Nouveautés</a><a href="/conditions">CGU</a><a href="/confidentialite">Confidentialité</a></nav>
+        <a href="#top" class="footer-up">Retour en haut ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="commandes.js" defer></script>
+</body>
+</html>
+
