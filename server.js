@@ -3,10 +3,10 @@ const cors = require('cors');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
-const { ChannelType, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('discord.js');
-const { getGuildConfig, updateGuildConfig, addCase } = require('../utils/database');
-const { activityTracker } = require('../utils/activityTracker');
-const { statusTracker } = require('../utils/statusTracker');
+const { ChannelType, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, PermissionFlagsBits } = require('./utils/discordFallback');
+const { getGuildConfig, updateGuildConfig, addCase } = require('./utils/databaseFallback');
+const { activityTracker } = require('./utils/activityFallback');
+const { statusTracker } = require('./utils/statusFallback');
 
 let discordClient = null;
 let serverInstance = null;
@@ -578,6 +578,37 @@ function createApp(client) {
     statusTracker.setForceBotDown(isDown);
     res.json({ success: true, forceBotDown: isDown, status: isDown ? 'stopped' : 'running' });
   });
+
+  // Endpoints appelés par auth.js, banner.js et theme.js
+  app.get('/api/me', (req, res) => {
+    res.json({ user: null, admin: false, nonLus: 0 });
+  });
+
+  app.get('/api/banner', (req, res) => {
+    res.json({ enabled: false });
+  });
+
+  app.get('/api/theme', (req, res) => {
+    res.json({ theme: 'normal' });
+  });
+
+  // Une route API inconnue doit répondre en JSON, pas renvoyer la page d'accueil
+  app.use('/api', (req, res) => {
+    res.status(404).json({ error: 'Route API introuvable' });
+  });
+
+  // Pages du pied de page pas encore créées : on renvoie vers la page la plus proche
+  const pageRedirects = {
+    '/support': '/statut',
+    '/contact': '/statut',
+    '/soutenir': '/',
+    '/changelog': '/fonctionnalites',
+    '/conditions': '/',
+    '/confidentialite': '/'
+  };
+  for (const [from, to] of Object.entries(pageRedirects)) {
+    app.get(from, (req, res) => res.redirect(to));
+  }
 
   // Page d'accueil (Landing Page - Catch-all compatible Express 4 & 5)
   app.use((req, res) => {
